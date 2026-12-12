@@ -1,0 +1,17 @@
+{
+  "name": "gdevelop-html5-accessibility-layer",
+  "version": "1.0.0",
+  "description": "Injectable accessibility layer for GDevelop HTML5 exports: focus management, remappable keyboard controls, ARIA live announcements from GDJS variables, reduced motion and high contrast options.",
+  "author": "Aries Drake Hilton (Frozen In Flames)",
+  "license": "MIT",
+  "main": "src/gdevelop-accessibility.js",
+  "bin": { "gda-inject": "tools/inject.js" },
+  "scripts": {
+    "test": "node --test test/accessibility.test.js",
+    "record": "node tools/record-proof.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "playwright-core": "^1.49.0"
+  }
+}

@@ -1,0 +1,28 @@
+/* GDevelop HTML5 Accessibility Layer. MIT. Aries Drake Hilton (Frozen In Flames). */
+.gda-root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; background: #fff; padding: 0.5rem 0.75rem; }
+.gda-skip { position: absolute; left: -9999px; top: 0; background: #111; color: #fff; padding: 0.5rem 1rem; z-index: 10000; }
+.gda-skip:focus { left: 0; }
+.gda-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.gda-button { font: inherit; padding: 0.45rem 0.9rem; border: 2px solid #111; border-radius: 0.4rem; background: #fff; color: #111; cursor: pointer; }
+.gda-button:hover { background: #e8eefc; }
+.gda-button:focus-visible, .gda-panel input:focus-visible, canvas:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+.gda-status { font-size: 0.95rem; }
+.gda-instructions { margin: 0.5rem 0; max-width: 70ch; }
+.gda-panel { border: 2px solid #111; border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0.5rem 0; max-width: 42rem; background: #fff; }
+.gda-panel-heading { margin: 0.2rem 0 0.6rem; font-size: 1.15rem; }
+.gda-toggle { display: block; margin: 0.4rem 0; }
+.gda-remap-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.gda-remap-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.35rem 0; }
+.gda-remap-button { min-width: 8rem; }
+.gda-visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+html.gda-high-contrast canvas { filter: contrast(1.4) saturate(1.25); }
+html.gda-high-contrast .gda-root, html.gda-high-contrast .gda-panel { background: #000; color: #fff; }
+html.gda-high-contrast .gda-button { background: #000; color: #ffff00; border-color: #ffff00; }
+html.gda-reduced-motion *, html.gda-reduced-motion *::before, html.gda-reduced-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  .gda-root *, .gda-root *::before, .gda-root *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+@media (forced-colors: active) {
+  .gda-button, .gda-panel { border: 2px solid ButtonText; }
+  .gda-button:focus-visible, canvas:focus-visible { outline: 3px solid Highlight; }
+}

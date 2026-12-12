@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice and Fire: Orb Run</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="../src/gdevelop-accessibility.css">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0b1220}#canvasArea{text-align:center}canvas{max-width:100%;height:auto}</style>
+</head>
+<body>
+<script src="gd.js"></script>
+<script src="data.js"></script>
+<script src="code0.js"></script>
+<script>
+  var game = new gdjs.RuntimeGame(gdjs.projectData, gdjs.runtimeGameOptions);
+  game.getRenderer().createStandardCanvas(document.body);
+  game.getRenderer().bindStandardEvents(game.getInputManager && game.getInputManager(), window, document);
+  game.loadAllAssets(function () { game.startGameLoop(); });
+</script>
+<script src="../src/gdevelop-accessibility.js"></script>
+<script>
+  window.accessibility = GDevelopAccessibility.init({
+    gameName: "Ice and Fire: Orb Run",
+    announceDelayMs: 30,
+    variables: [
+      { name: "Score", label: "Score" },
+      { name: "OrbsLeft", label: "Orbs remaining" },
+      { name: "Message", label: "Game message",
+        format: function (value) { return String(value); } }
+    ],
+    actions: [
+      { id: "left", label: "Move left", targetKey: "ArrowLeft" },
+      { id: "right", label: "Move right", targetKey: "ArrowRight" },
+      { id: "up", label: "Move up", targetKey: "ArrowUp" },
+      { id: "down", label: "Move down", targetKey: "ArrowDown" },
+      { id: "collect", label: "Collect orb", targetKey: "Space" }
+    ]
+  });
+</script>
+</body>
+</html>
